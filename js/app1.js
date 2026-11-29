@@ -88,7 +88,7 @@ function MID(u){var m=/img\/([a-z0-9-]+?)-\d+\.webp$/.exec(u||''),w=m&&IMGW[m[1]
     var a=e.target.closest&&e.target.closest('a.inq');if(!a)return;
     var w=D.opere.filter(function(x){return x.slug===a.dataset.slug;})[0];if(!w)return;
     var en=document.documentElement.lang==='en',E={};try{E=JSON.parse(document.getElementById('enData').textContent);}catch(_){}
-    var T=function(x){return en&&E[x]?E[x]:x;},tit=T(w.titolo),an=String(w.anni||w.anno),url='https://mariocarloiusi.com/#opera-'+w.slug;
+    var T=function(x){return en&&E[x]?E[x]:x;},tit=T(w.titolo),an=String(w.anni||w.anno),url='https://mariocarloiusi.com/opere/'+w.slug+'/';
     var sub=(en?'Inquiry: ':'Richiesta informazioni: ')+tit+', '+an;
     var body=en?('Hello,\n\nI would like to receive more information about:\n\n'+tit+', '+an+(w.tecnica?'\n'+T(w.tecnica):'')+'\n'+url+'\n\nName:\nPhone (optional):\n\nThank you'):('Buongiorno,\n\nvorrei ricevere maggiori informazioni su:\n\n'+tit+', '+an+(w.tecnica?'\n'+w.tecnica:'')+'\n'+url+'\n\nNome:\nTelefono (facoltativo):\n\nGrazie');
     a.href='mailto:info@mariocarloiusi.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
